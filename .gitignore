@@ -1,0 +1,27 @@
+.gradle/
+**/build/
+local.properties
+*.p12
+*.jks
+keystore-password.txt
+
+# Additional signing material
+*.keystore
+*.pfx
+key.properties
+signing.properties
+
+# Generated Android packages
+*.apk
+*.aab
+
+# Private build archives
+*-private-build-kit.zip
+
+# IDE configuration
+.idea/
+*.iml
+
+# Local environment
+.env
+.env.*

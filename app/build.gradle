@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'rocks.athensnoise.radio.personal'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'rocks.athensnoise.radio.personal'
+        minSdk 26
+        targetSdk 34
+        versionCode 5
+        versionName '0.1.4'
+    }
+    buildFeatures { buildConfig = true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+
+// Release updates for this private installation use the original personal signing identity.
+def backingKey = rootProject.file('../signing/personal-signing.p12')
+def backingPassword = rootProject.file('../signing/keystore-password.txt')
+if (backingKey.exists() && backingPassword.exists()) {
+    def localPassword = backingPassword.getText('UTF-8').trim()
+    android.signingConfigs.create('personal') {
+        storeFile backingKey
+        storeType 'PKCS12'
+        storePassword localPassword
+        keyAlias 'athensnoise-personal'
+        keyPassword localPassword
+    }
+    android.buildTypes.release.signingConfig = android.signingConfigs.personal
+}
