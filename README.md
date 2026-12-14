@@ -14,6 +14,18 @@ The application grew out of the ATHENSNOISE web and mini players. It combines a 
 - WebSocket metadata updates with HTTPS polling fallback.
 - No account requirement, advertising SDK or dedicated analytics SDK.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/athensnoise.jpg" width="210" alt="ATHENSNOISE skin">
+  <img src="docs/screenshots/dracula.jpg" width="210" alt="Dracula skin">
+  <img src="docs/screenshots/gruvbox.jpg" width="210" alt="Gruvbox skin">
+  <img src="docs/screenshots/skin-selector.jpg" width="210" alt="Skin selection drawer">
+</p>
+
+28 selectable skins, with live spectrum visualisation,
+album artwork and real-time track information.
+
 ### Official release build tools
 
 The original 0.1.4 APK was compiled using a project-specific Java-to-DEX and APK packaging workflow.
