@@ -64,7 +64,7 @@ Many thanks to Bjarne and the Cliamp contributors for sharing their work.
 
 The original ATHENSNOISE application code is licensed under the **GNU General Public License, version 3 or (at your option) any later version** (`GPL-3.0-or-later`). See [LICENSE](LICENSE).
 
-Third-party material remains subject to its respective licence. The software licence does not grant rights to the ATHENSNOISE trademarks or broadcast music. The station illustration's redistribution rights are still under review; the repository must remain private until those rights are verified or the illustration is replaced with redistributable artwork.
+Third-party material remains subject to its respective licence. The software licence does not grant rights to the ATHENSNOISE trademarks or broadcast music. The origin and licensing of the station illustration are documented in the Station artwork section below.
 
 ## Project links
 
