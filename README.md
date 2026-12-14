@@ -72,3 +72,13 @@ Third-party material remains subject to its respective licence. The software lic
 - [Web radio player](https://www.athensnoise.rocks/player/)
 - [CrustyDev.com](https://www.crustydev.com/)
 - [Changelog](CHANGELOG.md)
+
+### Station artwork
+
+The Android launcher icon (`station.png`) and the fallback cover
+in `player.html` derive from an AI-generated loudspeaker illustration
+created for ATHENSNOISE in December 2026.
+
+ATHENSNOISE adapted the artwork for the player. To the extent
+ATHENSNOISE holds copyright in these assets, it licenses them
+under GPL-3.0-or-later.
