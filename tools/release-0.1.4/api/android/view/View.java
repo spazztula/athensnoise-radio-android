@@ -1,0 +1,1 @@
+package android.view; public class View  { public static final int SYSTEM_UI_FLAG_LIGHT_STATUS_BAR=8192, SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR=16; public native int getSystemUiVisibility(); public native void setSystemUiVisibility(int flags); public native ViewParent getParent(); public native android.content.Context getContext(); public native void setBackgroundColor(int c); }

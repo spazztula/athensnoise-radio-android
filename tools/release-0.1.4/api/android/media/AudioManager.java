@@ -1,0 +1,1 @@
+package android.media; public class AudioManager  { public static final int STREAM_MUSIC=3;public static final String ACTION_AUDIO_BECOMING_NOISY="android.media.AUDIO_BECOMING_NOISY"; }

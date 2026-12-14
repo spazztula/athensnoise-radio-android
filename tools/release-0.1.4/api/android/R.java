@@ -1,0 +1,1 @@
+package android; public class R  { public static final class drawable {public static final int ic_media_play=0x01080024,ic_media_pause=0x01080023;} }

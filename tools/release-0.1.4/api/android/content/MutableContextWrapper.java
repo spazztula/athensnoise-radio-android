@@ -1,0 +1,1 @@
+package android.content; public class MutableContextWrapper extends ContextWrapper { public MutableContextWrapper(Context c){} public native void setBaseContext(Context c); }

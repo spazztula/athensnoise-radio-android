@@ -1,0 +1,1 @@
+package android.os; public class Looper  { public static native Looper getMainLooper(); }

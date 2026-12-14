@@ -1,0 +1,1 @@
+package android.media; public class MediaMetadata  { public static final String METADATA_KEY_TITLE="android.media.metadata.TITLE",METADATA_KEY_ARTIST="android.media.metadata.ARTIST",METADATA_KEY_ALBUM="android.media.metadata.ALBUM"; public static class Builder {public native Builder putString(String k,String v);public native MediaMetadata build();} }

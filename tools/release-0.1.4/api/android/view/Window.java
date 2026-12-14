@@ -1,0 +1,1 @@
+package android.view; public class Window  { public native void addFlags(int flags); public native View getDecorView(); public static final int FEATURE_NO_TITLE=1;public native void setStatusBarColor(int c);public native void setNavigationBarColor(int c); }

@@ -1,0 +1,1 @@
+package android.content; public class Intent  { public Intent(Context c,Class<?> k){} public native Intent setAction(String s);public native String getAction(); }

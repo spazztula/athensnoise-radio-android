@@ -14,6 +14,16 @@ The application grew out of the ATHENSNOISE web and mini players. It combines a 
 - WebSocket metadata updates with HTTPS polling fallback.
 - No account requirement, advertising SDK or dedicated analytics SDK.
 
+### Official release build tools
+
+The original 0.1.4 APK was compiled using a project-specific Java-to-DEX and APK packaging workflow.
+
+The original build tools, Android API declarations, verification scripts and toolchain documentation are available in [tools/release-0.1.4/](tools/release-0.1.4/README.md).
+
+Independent developers can supply their own signing key. The official ATHENSNOISE signing key remains private.
+
+End-to-end build reproducibility has not yet been established.
+
 ## Installation
 
 Requires Android 8.0 (API 26) or later.

@@ -1,0 +1,1 @@
+package android.app; public class NotificationManager  { public static final int IMPORTANCE_LOW=2;public native void createNotificationChannel(NotificationChannel c);public native void notify(int id,Notification n); }

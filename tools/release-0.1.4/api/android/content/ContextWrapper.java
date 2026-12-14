@@ -1,0 +1,1 @@
+package android.content; public class ContextWrapper extends Context { public native Context getBaseContext();  }

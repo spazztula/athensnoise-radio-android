@@ -1,0 +1,1 @@
+package android.app; public class PendingIntent  { public static final int FLAG_IMMUTABLE=0x04000000;public static native PendingIntent getActivity(android.content.Context c,int i,android.content.Intent a,int f);public static native PendingIntent getService(android.content.Context c,int i,android.content.Intent a,int f); }

@@ -25,3 +25,8 @@ signing.properties
 # Local environment
 .env
 .env.*
+
+# Python build environment
+.venv/
+__pycache__/
+*.pyc

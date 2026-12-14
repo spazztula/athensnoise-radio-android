@@ -1,0 +1,34 @@
+--- package.py
++++ package.py
+@@ -39,10 +39,27 @@
+ entries={'AndroidManifest.xml':axml,'classes.dex':(B/'classes.dex').read_bytes(),'resources.arsc':arsc,imagepath:(src/imagepath).read_bytes()}
+ for asset in sorted((src/'assets').rglob('*')):
+  if asset.is_file():entries[asset.relative_to(src).as_posix()]=asset.read_bytes()
+-secret=P.parent/'apk011/private';kp=secret/'personal-signing.p12';pwfile=secret/'keystore-password.txt'
+-assert kp.is_file() and pwfile.is_file()
+-key,cert,_=pkcs12.load_key_and_certificates(kp.read_bytes(),pwfile.read_bytes().strip());der=cert.public_bytes(serialization.Encoding.DER);pub=key.public_key().public_bytes(serialization.Encoding.DER,serialization.PublicFormat.SubjectPublicKeyInfo)
+-assert cert.fingerprint(hashes.SHA256()).hex()=='a5170e309bb32258d3ae30414ba1063a9b30ad0e7214d05d29ad6c99113e7e28'
++import argparse
++import getpass
++
++parser = argparse.ArgumentParser(description="Sign using a caller-supplied RSA PKCS#12 file.")
++parser.add_argument("--keystore", required=True, type=Path)
++parser.add_argument("--expect-cert-sha256")
++options = parser.parse_args()
++with open("/dev/tty", "w") as terminal:
++    password = getpass.getpass("PKCS#12 password: ", stream=terminal)
++key, cert, _ = pkcs12.load_key_and_certificates(
++    options.keystore.read_bytes(), password.encode("utf-8")
++)
++del password
++if not isinstance(key, rsa.RSAPrivateKey) or cert is None:
++    raise SystemExit("Expected an RSA private key and its certificate in the PKCS#12 file.")
++der = cert.public_bytes(serialization.Encoding.DER)
++pub = key.public_key().public_bytes(
++    serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo
++)
++if options.expect_cert_sha256 and cert.fingerprint(hashes.SHA256()).hex() != options.expect_cert_sha256:
++    raise SystemExit("Signing certificate SHA-256 does not match the requested fingerprint.")
+ # Sign the complete JAR contents, then the ZIP sections using the Android v2 1-MiB chunk scheme.
+ sha=lambda x:hashlib.sha256(x).digest();b64=lambda b:base64.b64encode(b).decode();mf='Manifest-Version: 1.0\r\n\r\n';sf='';
+ for n,blob in entries.items():

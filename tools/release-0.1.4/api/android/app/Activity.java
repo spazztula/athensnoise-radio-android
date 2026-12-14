@@ -1,0 +1,1 @@
+package android.app; public class Activity extends android.content.ContextWrapper { protected void onCreate(android.os.Bundle b){} protected void onDestroy(){} public native boolean requestWindowFeature(int n);public native void setVolumeControlStream(int n);public native android.view.Window getWindow();public native void setContentView(android.view.View v); }
